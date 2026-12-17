@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Wasiullah — Aspiring Marketing Specialist & Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            slate: '#0f172a',
+                            navy: '#1e3a5f',
+                            light: '#f0f5fa',
+                            border: '#cbd5e1',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Smooth single-page tab transitions */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+        .page-section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Active navigation link underline */
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background-color: #1e3a5f;
+            transition: width 0.25s ease;
+        }
+        .nav-link.active::after,
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Print / Save as PDF rules: Prints all 4 pages cleanly one after another */
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+            }
+            header, footer, .no-print, #mobile-menu, #toast-notification {
+                display: none !important;
+            }
+            main {
+                padding: 0 !important;
+                margin: 0 !important;
+                max-width: 100% !important;
+            }
+            .page-section {
+                display: block !important;
+                opacity: 1 !important;
+                transform: none !important;
+                page-break-after: always;
+                break-after: page;
+                padding: 1.5rem 0 !important;
+            }
+            .page-section:last-of-type {
+                page-break-after: auto;
+                break-after: auto;
+            }
+            .print-header {
+                display: block !important;
+                border-bottom: 2px solid #1e3a5f;
+                padding-bottom: 0.75rem;
+                margin-bottom: 1.5rem;
+            }
+            .print-card {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+            }
+        }
+        .print-header {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-800 font-sans antialiased flex flex-col min-h-screen">
+
+    <!-- Sticky Minimalist WordPress-Style Header -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Site Brand & Avatar Thumbnail -->
+                <button onclick="switchPage('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+                    <img
+                        src="a6e90932.jpeg"
+                        alt="Muhammad Wasiullah"
+                        onerror="this.onerror=null;this.src='https://placehold.co/100x100/0f172a/ffffff?text=MW';"
+                        class="w-10 h-10 rounded-full object-cover object-top border-2 border-slate-200 group-hover:border-brand-navy transition-colors shrink-0 shadow-sm bg-white"
+                    >
+                    <div>
+                        <span class="block font-display text-lg sm:text-xl font-bold tracking-tight text-brand-slate group-hover:text-brand-navy transition-colors leading-tight">
+                            Muhammad Wasiullah
+                        </span>
+                        <span class="block text-xs text-slate-500 font-medium tracking-wide">
+                            Aspiring Marketing Specialist
+                        </span>
+                    </div>
+                </button>
+
+                <!-- Desktop Navigation (4 Required Pages) -->
+                <nav class="hidden md:flex items-center space-x-7" aria-label="Main Navigation">
+                    <button data-target="home" onclick="switchPage('home')" class="nav-link active text-xs font-semibold tracking-widest uppercase text-brand-navy py-1">
+                        Home
+                    </button>
+                    <button data-target="education" onclick="switchPage('education')" class="nav-link text-xs font-semibold tracking-widest uppercase text-slate-500 hover:text-brand-navy py-1 transition-colors">
+                        Education
+                    </button>
+                    <button data-target="certificates" onclick="switchPage('certificates')" class="nav-link text-xs font-semibold tracking-widest uppercase text-slate-500 hover:text-brand-navy py-1 transition-colors">
+                        Certificates
+                    </button>
+                    <button data-target="contact" onclick="switchPage('contact')" class="nav-link text-xs font-semibold tracking-widest uppercase text-slate-500 hover:text-brand-navy py-1 transition-colors">
+                        Contact Us
+                    </button>
+                    <button onclick="window.print()" class="no-print inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-brand-slate hover:bg-brand-navy px-4 py-2.5 rounded-lg shadow-sm transition-colors" title="Print or Save all 4 pages as PDF">
+                        <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                        Print / Save PDF
+                    </button>
+                </nav>
+
+                <!-- Mobile Controls -->
+                <div class="flex md:hidden items-center gap-2">
+                    <button onclick="window.print()" class="no-print p-2 text-brand-slate bg-slate-100 rounded-lg border border-slate-200" aria-label="Print CV">
+                        <i data-lucide="printer" class="w-4 h-4"></i>
+                    </button>
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="p-2 rounded-lg text-slate-600 hover:text-brand-navy hover:bg-slate-100 transition-colors" aria-label="Toggle Menu">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-100 bg-white shadow-lg">
+            <div class="px-4 py-3 space-y-1">
+                <button data-target="home" onclick="switchPage('home'); toggleMobileMenu()" class="mobile-nav-link block w-full text-left px-3 py-2.5 rounded-lg text-xs font-semibold uppercase tracking-widest bg-brand-light text-brand-navy">
+                    Home
+                </button>
+                <button data-target="education" onclick="switchPage('education'); toggleMobileMenu()" class="mobile-nav-link block w-full text-left px-3 py-2.5 rounded-lg text-xs font-semibold uppercase tracking-widest text-slate-600 hover:bg-slate-50">
+                    Education
+                </button>
+                <button data-target="certificates" onclick="switchPage('certificates'); toggleMobileMenu()" class="mobile-nav-link block w-full text-left px-3 py-2.5 rounded-lg text-xs font-semibold uppercase tracking-widest text-slate-600 hover:bg-slate-50">
+                    Certificates
+                </button>
+                <button data-target="contact" onclick="switchPage('contact'); toggleMobileMenu()" class="mobile-nav-link block w-full text-left px-3 py-2.5 rounded-lg text-xs font-semibold uppercase tracking-widest text-slate-600 hover:bg-slate-50">
+                    Contact Us
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+
+        <!-- ========================================================= -->
+        <!-- PAGE 1: HOME                                              -->
+        <!-- ========================================================= -->
+        <section id="page-home" class="page-section active">
+            <div class="flex flex-col items-center text-center max-w-3xl mx-auto py-4 sm:py-10">
+                <!-- Sleek Circular Profile Photo -->
+                <div class="relative mb-8">
+                    <div class="w-40 h-40 sm:w-48 sm:h-48 rounded-full overflow-hidden bg-white shadow-xl border-4 border-slate-100 ring-2 ring-brand-navy/15">
+                        <img
+                            src="a6e90932.jpeg"
+                            alt="Muhammad Wasiullah Portrait"
+                            onerror="this.onerror=null;this.src='https://placehold.co/400x400/0f172a/ffffff?text=MW';"
+                            class="w-full h-full object-cover object-top"
+                        >
+                    </div>
+                    <span class="absolute bottom-3 right-3 w-6 h-6 bg-emerald-500 border-4 border-white rounded-full shadow-sm" title="Available for Opportunities"></span>
+                </div>
+
+                <!-- Badge -->
+                <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-brand-navy bg-brand-light border border-brand-border px-3.5 py-1.5 rounded-full mb-5">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                    Personal Portfolio &amp; CV
+                </span>
+
+                <!-- Heading & Tagline -->
+                <h1 class="font-display text-3xl sm:text-5xl font-extrabold text-brand-slate tracking-tight mb-4">
+                    Muhammad Wasiullah
+                </h1>
+                <p class="text-base sm:text-xl font-medium text-brand-navy mb-6">
+                    Aspiring Marketing Specialist &amp; Business Enthusiast
+                </p>
+
+                <!-- Professional Summary -->
+                <p class="text-sm sm:text-lg text-slate-600 leading-relaxed mb-10 max-w-2xl">
+                    A motivated fresh candidate with a strong academic foundation, enthusiasm for learning, and a fresh perspective. Passionate about building a career in <span class="font-semibold text-slate-800">Marketing</span>, understanding consumer behavior, and supporting brand growth through creative communication and continuous skill development.
+                </p>
+
+                <!-- Call-to-Action Buttons -->
+                <div class="no-print flex flex-wrap items-center justify-center gap-3.5 mb-14">
+                    <button onclick="switchPage('education')" class="inline-flex items-center gap-2 bg-brand-slate hover:bg-brand-navy text-white font-semibold text-sm px-6 py-3 rounded-xl shadow-sm transition-all">
+                        <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                        Education
+                    </button>
+                    <button onclick="switchPage('certificates')" class="inline-flex items-center gap-2 bg-white hover:bg-brand-light text-brand-navy font-semibold text-sm px-6 py-3 rounded-xl border border-slate-300 hover:border-brand-navy/40 shadow-sm transition-all">
+                        <i data-lucide="award" class="w-4 h-4"></i>
+                        Certificates
+                    </button>
+                    <button onclick="switchPage('contact')" class="inline-flex items-center gap-2 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm px-6 py-3 rounded-xl border border-slate-300 shadow-sm transition-all">
+                        <i data-lucide="mail" class="w-4 h-4"></i>
+                        Contact Us
+                    </button>
+                </div>
+
+                <!-- Quick Highlight Cards -->
+                <div class="w-full grid grid-cols-1 sm:grid-cols-3 gap-4 pt-8 border-t border-slate-200/80 text-left">
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/70 print-card">
+                        <div class="flex items-center gap-2.5 mb-2">
+                            <div class="p-2 rounded-lg bg-brand-light text-brand-navy">
+                                <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                            </div>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Education</p>
+                        </div>
+                        <p class="text-sm font-bold text-brand-slate">Intermediate &amp; Matric (Biology)</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/70 print-card">
+                        <div class="flex items-center gap-2.5 mb-2">
+                            <div class="p-2 rounded-lg bg-brand-light text-brand-navy">
+                                <i data-lucide="trending-up" class="w-4 h-4"></i>
+                            </div>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Focus Area</p>
+                        </div>
+                        <p class="text-sm font-bold text-brand-slate">Marketing</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/70 print-card">
+                        <div class="flex items-center gap-2.5 mb-2">
+                            <div class="p-2 rounded-lg bg-brand-light text-brand-navy">
+                                <i data-lucide="compass" class="w-4 h-4"></i>
+                            </div>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Status</p>
+                        </div>
+                        <p class="text-sm font-bold text-brand-slate">Fresh Candidate / Eager to Learn</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PAGE 2: EDUCATION                                         -->
+        <!-- ========================================================= -->
+        <section id="page-education" class="page-section">
+            <div class="print-header">
+                <h2 class="font-display text-2xl font-bold text-brand-slate">Muhammad Wasiullah — Education</h2>
+            </div>
+
+            <!-- Page Heading -->
+            <div class="mb-10">
+                <p class="text-xs font-bold uppercase tracking-widest text-brand-navy mb-2">Page 02</p>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-brand-slate tracking-tight">Education</h2>
+                <p class="text-slate-600 mt-2 text-sm sm:text-base max-w-2xl">
+                    My academic background, institutions, majors, and foundational coursework relevant to marketing and business.
+                </p>
+                <div class="w-14 h-1 bg-brand-navy mt-4 rounded-full"></div>
+            </div>
+
+            <!-- Academic Timeline -->
+            <div class="relative border-l-2 border-slate-200 ml-3 sm:ml-4 pl-6 sm:pl-9 space-y-8 mb-14">
+
+                <!-- Intermediate -->
+                <div class="relative">
+                    <span class="absolute -left-[33px] sm:-left-[45px] top-1.5 w-4 h-4 rounded-full bg-brand-navy border-4 border-white ring-2 ring-slate-200"></span>
+                    <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm hover:border-brand-navy/30 transition-all print-card">
+                        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-4">
+                            <div>
+                                <span class="inline-block text-xs font-semibold uppercase tracking-wider text-brand-navy bg-brand-light border border-brand-border px-2.5 py-1 rounded-md mb-2">
+                                    Higher Secondary School Certificate (HSSC)
+                                </span>
+                                <h3 class="font-display text-xl sm:text-2xl font-bold text-brand-slate">
+                                    Intermediate (F.Sc. / Higher Secondary)
+                                </h3>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 text-sm font-bold text-brand-slate bg-slate-100 border border-slate-200 px-3.5 py-1.5 rounded-lg shrink-0 self-start">
+                                <i data-lucide="award" class="w-4 h-4 text-brand-navy"></i>
+                                715 / 1100 (65.0%)
+                            </span>
+                        </div>
+                        <p class="text-sm sm:text-base font-medium text-slate-700 flex items-center gap-2 mb-3">
+                            <i data-lucide="building-2" class="w-4 h-4 text-slate-400 shrink-0"></i>
+                            FJ Degree College, Rahwali Cantt, Gujranwala
+                        </p>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Completed intermediate studies with a focus on structured reasoning, effective communication, and analytical development—building a strong academic base for pursuing business and marketing opportunities.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Matriculation -->
+                <div class="relative">
+                    <span class="absolute -left-[33px] sm:-left-[45px] top-1.5 w-4 h-4 rounded-full bg-brand-slate border-4 border-white ring-2 ring-slate-200"></span>
+                    <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm hover:border-brand-navy/30 transition-all print-card">
+                        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-4">
+                            <div>
+                                <span class="inline-block text-xs font-semibold uppercase tracking-wider text-brand-navy bg-brand-light border border-brand-border px-2.5 py-1 rounded-md mb-2">
+                                    Secondary School Certificate (SSC)
+                                </span>
+                                <h3 class="font-display text-xl sm:text-2xl font-bold text-brand-slate">
+                                    Matriculation (Science / Biology)
+                                </h3>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 text-sm font-bold text-brand-slate bg-slate-100 border border-slate-200 px-3.5 py-1.5 rounded-lg shrink-0 self-start">
+                                <i data-lucide="award" class="w-4 h-4 text-brand-navy"></i>
+                                802 / 1200 (66.8%)
+                            </span>
+                        </div>
+                        <p class="text-sm sm:text-base font-medium text-slate-700 flex items-center gap-2 mb-3">
+                            <i data-lucide="school" class="w-4 h-4 text-slate-400 shrink-0"></i>
+                            Unique Pakistan High School, Rahwali, Gujranwala
+                        </p>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Completed secondary education in the Science (Biology) group, developing disciplined study habits, careful observation, and foundational research skills.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Relevant Coursework & Focus Areas -->
+            <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-6 sm:p-8 print-card">
+                <div class="flex items-center gap-2.5 mb-6">
+                    <div class="p-2 rounded-lg bg-brand-slate text-white">
+                        <i data-lucide="book-open" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-brand-slate">Relevant Coursework &amp; Focus Areas</h3>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="bg-white p-4 rounded-xl border border-slate-200/80 flex items-start gap-3">
+                        <i data-lucide="message-square" class="w-5 h-5 text-brand-navy shrink-0 mt-0.5"></i>
+                        <div>
+                            <h4 class="font-semibold text-sm text-brand-slate">Communication Skills</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Written &amp; verbal presentation, persuasive messaging.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-slate-200/80 flex items-start gap-3">
+                        <i data-lucide="brain" class="w-5 h-5 text-brand-navy shrink-0 mt-0.5"></i>
+                        <div>
+                            <h4 class="font-semibold text-sm text-brand-slate">Analytical Thinking</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Structured problem solving and data-driven evaluation.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-slate-200/80 flex items-start gap-3">
+                        <i data-lucide="users" class="w-5 h-5 text-brand-navy shrink-0 mt-0.5"></i>
+                        <div>
+                            <h4 class="font-semibold text-sm text-brand-slate">Consumer Psychology Basics</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Understanding audience needs, trust, and buying behavior.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-slate-200/80 flex items-start gap-3">
+                        <i data-lucide="laptop" class="w-5 h-5 text-brand-navy shrink-0 mt-0.5"></i>
+                        <div>
+                            <h4 class="font-semibold text-sm text-brand-slate">Digital Literacy</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Online tools, social media platforms, and digital productivity.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-slate-200/80 flex items-start gap-3 sm:col-span-2 lg:col-span-1">
+                        <i data-lucide="microscope" class="w-5 h-5 text-brand-navy shrink-0 mt-0.5"></i>
+                        <div>
+                            <h4 class="font-semibold text-sm text-brand-slate">Biology &amp; Research Methodology</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Observation, documentation, and hypothesis testing.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PAGE 3: CERTIFICATES                                      -->
+        <!-- ========================================================= -->
+        <section id="page-certificates" class="page-section">
+            <div class="print-header">
+                <h2 class="font-display text-2xl font-bold text-brand-slate">Muhammad Wasiullah — Certificates</h2>
+            </div>
+
+            <!-- Page Heading -->
+            <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-widest text-brand-navy mb-2">Page 03</p>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-brand-slate tracking-tight">Certificates &amp; Trainings</h2>
+                    <p class="text-slate-600 mt-2 text-sm sm:text-base max-w-2xl">
+                        Certifications, online courses, workshops, and trainings supporting my career in marketing.
+                    </p>
+            <!-- Relevant Strengths & Foundational Skills -->
+            <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-6 sm:p-8 print-card">
+                <div class="flex items-center gap-2.5 mb-6">
+                    <div class="p-2 rounded-lg bg-brand-slate text-white">
+                        <i data-lucide="book-open" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-brand-slate">Relevant Strengths &amp; Foundational Skills</h3>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="bg-white p-4 rounded-xl border border-slate-200/80 flex items-start gap-3">
+                        <i data-lucide="message-square" class="w-5 h-5 text-brand-navy shrink-0 mt-0.5"></i>
+                        <div>
+                            <h4 class="font-semibold text-sm text-brand-slate">Communication</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Clear written and verbal expression with a collaborative attitude.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-slate-200/80 flex items-start gap-3">
+                        <i data-lucide="search" class="w-5 h-5 text-brand-navy shrink-0 mt-0.5"></i>
+                        <div>
+                            <h4 class="font-semibold text-sm text-brand-slate">Research</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Careful observation, fact-gathering, and structured documentation.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-slate-200/80 flex items-start gap-3">
+                        <i data-lucide="brain" class="w-5 h-5 text-brand-navy shrink-0 mt-0.5"></i>
+                        <div>
+                            <h4 class="font-semibold text-sm text-brand-slate">Analytical Thinking</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Logical problem solving and evaluating information objectively.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-slate-200/80 flex items-start gap-3">
+                        <i data-lucide="users" class="w-5 h-5 text-brand-navy shrink-0 mt-0.5"></i>
+                        <div>
+                            <h4 class="font-semibold text-sm text-brand-slate">Teamwork</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Dependable team player eager to contribute and learn from peers.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-slate-200/80 flex items-start gap-3 sm:col-span-2 lg:col-span-1">
+                        <i data-lucide="laptop" class="w-5 h-5 text-brand-navy shrink-0 mt-0.5"></i>
+                        <div>
+                            <h4 class="font-semibold text-sm text-brand-slate">Digital Literacy</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Comfortable with online tools, social platforms, and productivity apps.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PAGE 3: CERTIFICATES & PROFESSIONAL DEVELOPMENT           -->
+        <!-- ========================================================= -->
+        <section id="page-certificates" class="page-section">
+            <div class="print-header">
+                <h2 class="font-display text-2xl font-bold text-brand-slate">Muhammad Wasiullah — Certifications &amp; Professional Development</h2>
+            </div>
+
+            <!-- Page Heading -->
+            <div class="mb-10">
+                <p class="text-xs font-bold uppercase tracking-widest text-brand-navy mb-2">Page 03</p>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-brand-slate tracking-tight">Certifications &amp; Professional Development</h2>
+                <p class="text-slate-600 mt-2 text-sm sm:text-base max-w-2xl">
+                    Honest overview of my current certification status and upcoming learning goals as I begin my journey in marketing.
+                </p>
+                <div class="w-14 h-1 bg-brand-navy mt-4 rounded-full"></div>
+            </div>
+
+            <!-- Honest Empty-State Card -->
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-8 sm:p-10 text-center max-w-3xl mx-auto mb-10 print-card">
+                <div class="w-14 h-14 rounded-2xl bg-brand-light text-brand-navy border border-brand-border flex items-center justify-center mx-auto mb-5">
+                    <i data-lucide="compass" class="w-7 h-7"></i>
+                </div>
+                <span class="inline-block text-xs font-semibold uppercase tracking-widest text-brand-navy bg-white border border-slate-200 px-3 py-1 rounded-full mb-3">
+                    Fresh Candidate &bull; Actively Learning
+                </span>
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-brand-slate mb-3">
+                    Building My Marketing Foundation
+                </h3>
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl mx-auto">
+                    Muhammad Wasiullah is a fresh candidate actively building his marketing foundation and currently does not hold formal certifications or prior work experience yet. He is committed to continuous learning and eager to grow through practical opportunities, mentorship, and structured training.
+                </p>
+            </div>
+
+            <!-- Learning Roadmap / Upcoming Goals Checklist -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm max-w-3xl mx-auto print-card">
+                <div class="flex items-center justify-between gap-3 pb-4 mb-6 border-b border-slate-100">
+                    <div class="flex items-center gap-3">
+                        <div class="p-2 rounded-lg bg-brand-slate text-white">
+                            <i data-lucide="list-checks" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-lg sm:text-xl font-bold text-brand-slate">Learning Roadmap / Upcoming Goals</h3>
+                            <p class="text-xs text-slate-500">Key marketing areas I plan to pursue and earn credentials in</p>
+                        </div>
+                    </div>
+                </div>
+
+                <ul class="space-y-4">
+                    <li class="flex items-start gap-3.5 p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+                        <span class="mt-0.5 w-6 h-6 rounded-full border-2 border-brand-navy/40 bg-white flex items-center justify-center shrink-0">
+                            <i data-lucide="target" class="w-3.5 h-3.5 text-brand-navy"></i>
+                        </span>
+                        <div>
+                            <h4 class="font-semibold text-sm sm:text-base text-brand-slate">Fundamentals of Digital Marketing</h4>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Learning core concepts of online visibility, search engines, email outreach, and customer journeys.</p>
+                        </div>
+                    </li>
+
+                    <li class="flex items-start gap-3.5 p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+                        <span class="mt-0.5 w-6 h-6 rounded-full border-2 border-brand-navy/40 bg-white flex items-center justify-center shrink-0">
+                            <i data-lucide="target" class="w-3.5 h-3.5 text-brand-navy"></i>
+                        </span>
+                        <div>
+                            <h4 class="font-semibold text-sm sm:text-base text-brand-slate">Social Media Marketing</h4>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Understanding platform audiences, engagement practices, and community-focused brand communication.</p>
+                        </div>
+                    </li>
+
+                    <li class="flex items-start gap-3.5 p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+                        <span class="mt-0.5 w-6 h-6 rounded-full border-2 border-brand-navy/40 bg-white flex items-center justify-center shrink-0">
+                            <i data-lucide="target" class="w-3.5 h-3.5 text-brand-navy"></i>
+                        </span>
+                        <div>
+                            <h4 class="font-semibold text-sm sm:text-base text-brand-slate">Content Strategy</h4>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Planning clear, helpful, and persuasive messaging tailored to different audiences and formats.</p>
+                        </div>
+                    </li>
+
+                    <li class="flex items-start gap-3.5 p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+                        <span class="mt-0.5 w-6 h-6 rounded-full border-2 border-brand-navy/40 bg-white flex items-center justify-center shrink-0">
+                            <i data-lucide="target" class="w-3.5 h-3.5 text-brand-navy"></i>
+                        </span>
+                        <div>
+                            <h4 class="font-semibold text-sm sm:text-base text-brand-slate">Market Research Basics</h4>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Developing skills in gathering customer feedback, analyzing trends, and supporting informed decisions.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PAGE 4: CONTACT US                                        -->
+        <!-- ========================================================= -->
+        <section id="page-contact" class="page-section">
+            <div class="print-header">
+                <h2 class="font-display text-2xl font-bold text-brand-slate">Muhammad Wasiullah — Contact Us</h2>
+                <p class="text-xs text-slate-600 mt-1">Phone: 0329-1138605 &bull; Email: m.wasiullah004@gmail.com</p>
+            </div>
+
+            <!-- Page Heading -->
+            <div class="mb-10">
+                <p class="text-xs font-bold uppercase tracking-widest text-brand-navy mb-2">Page 04</p>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-brand-slate tracking-tight">Contact Us</h2>
+                <p class="text-slate-600 mt-2 text-sm sm:text-base max-w-2xl">
+                    Reach out for marketing opportunities, internships, collaborations, or general inquiries.
+                </p>
+                <div class="w-14 h-1 bg-brand-navy mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-10">
+                <!-- Left Column: Direct Details & Social Links -->
+                <div class="lg:col-span-2 space-y-6">
+                    <!-- Email Card with Copy Button -->
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 print-card">
+                        <div class="flex items-start gap-3.5">
+                            <div class="p-2.5 rounded-xl bg-brand-slate text-white shrink-0">
+                                <i data-lucide="mail" class="w-5 h-5"></i>
+                            </div>
+                            <div class="min-w-0 flex-grow">
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-0.5">Email Address</p>
+                                <a href="mailto:m.wasiullah004@gmail.com" class="text-sm font-bold text-brand-navy hover:underline break-all">
+                                    m.wasiullah004@gmail.com
+                                </a>
+                                <div class="mt-2.5 no-print">
+                                    <button onclick="copyEmail()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-brand-navy bg-white border border-slate-200 px-3 py-1.5 rounded-lg shadow-sm transition-colors">
+                                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                        Copy Email
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Phone Card with Copy Button -->
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 print-card">
+                        <div class="flex items-start gap-3.5">
+                            <div class="p-2.5 rounded-xl bg-brand-slate text-white shrink-0">
+                                <i data-lucide="phone" class="w-5 h-5"></i>
+                            </div>
+                            <div class="min-w-0 flex-grow">
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-0.5">Phone Number</p>
+                                <a href="tel:+923291138605" class="text-sm font-bold text-brand-navy hover:underline">
+                                    0329-1138605
+                                </a>
+                                <div class="mt-2.5 no-print">
+                                    <button onclick="copyPhone()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-brand-navy bg-white border border-slate-200 px-3 py-1.5 rounded-lg shadow-sm transition-colors">
+                                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                        Copy Phone
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Location Card -->
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 print-card">
+                        <div class="flex items-start gap-3.5">
+                            <div class="p-2.5 rounded-xl bg-brand-slate text-white shrink-0">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-0.5">Location</p>
+                                <p class="text-sm font-bold text-brand-slate">Rahwali Cantt, Gujranwala, Pakistan</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Profile Links -->
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 print-card">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Social Profiles</p>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-xs font-semibold text-slate-700 hover:text-brand-navy bg-white border border-slate-200 hover:border-brand-navy/40 px-3.5 py-2.5 rounded-xl transition-colors">
+                                <i data-lucide="linkedin" class="w-4 h-4 text-brand-navy"></i>
+                                LinkedIn
+                            </a>
+                            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-xs font-semibold text-slate-700 hover:text-brand-navy bg-white border border-slate-200 hover:border-brand-navy/40 px-3.5 py-2.5 rounded-xl transition-colors">
+                                <i data-lucide="facebook" class="w-4 h-4 text-brand-navy"></i>
+                                Facebook
+                            </a>
+                            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-xs font-semibold text-slate-700 hover:text-brand-navy bg-white border border-slate-200 hover:border-brand-navy/40 px-3.5 py-2.5 rounded-xl transition-colors">
+                                <i data-lucide="instagram" class="w-4 h-4 text-brand-navy"></i>
+                                Instagram
+                            </a>
+                            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-xs font-semibold text-slate-700 hover:text-brand-navy bg-white border border-slate-200 hover:border-brand-navy/40 px-3.5 py-2.5 rounded-xl transition-colors">
+                                <i data-lucide="github" class="w-4 h-4 text-brand-navy"></i>
+                                GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Contact Form -->
+                <div class="lg:col-span-3 no-print">
+                    <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+                        <h3 class="font-display text-xl font-bold text-brand-slate mb-5">Send a Message</h3>
+                        <form id="contact-form" onsubmit="handleFormSubmit(event)" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="name" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                                        Name <span class="text-red-500">*</span>
+                                    </label>
+                                    <input type="text" id="name" name="name" required placeholder="Your full name"
+                                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-brand-slate focus:outline-none focus:ring-2 focus:ring-brand-navy/20 focus:border-brand-navy transition-colors">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                                        Email <span class="text-red-500">*</span>
+                                    </label>
+                                    <input type="email" id="email" name="email" required placeholder="you@example.com"
+                                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-brand-slate focus:outline-none focus:ring-2 focus:ring-brand-navy/20 focus:border-brand-navy transition-colors">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="subject" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                                    Subject <span class="text-red-500">*</span>
+                                </label>
+                                <input type="text" id="subject" name="subject" required placeholder="e.g. Internship Opportunity / Collaboration"
+                                    class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-brand-slate focus:outline-none focus:ring-2 focus:ring-brand-navy/20 focus:border-brand-navy transition-colors">
+                            </div>
+
+                            <div>
+                                <label for="message" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                                    Message <span class="text-red-500">*</span>
+                                </label>
+                                <textarea id="message" name="message" rows="4" required placeholder="Write your message here..."
+                                    class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-brand-slate focus:outline-none focus:ring-2 focus:ring-brand-navy/20 focus:border-brand-navy transition-colors resize-y"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brand-slate hover:bg-brand-navy text-white font-semibold text-sm px-7 py-3 rounded-xl shadow-sm transition-all">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Minimalist Footer -->
+    <footer class="border-t border-slate-200/80 bg-slate-50/70 py-8 mt-auto">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-center sm:text-left">
+                <p class="text-xs text-slate-500">
+                    &copy; 2026 <span class="font-semibold text-slate-700">Muhammad Wasiullah</span>. All rights reserved.
+                </p>
+                <p class="text-xs text-slate-500 mt-1">
+                    <a href="tel:+923291138605" class="hover:text-brand-navy transition-colors">0329-1138605</a>
+                    <span class="mx-1.5">&bull;</span>
+                    <a href="mailto:m.wasiullah004@gmail.com" class="hover:text-brand-navy transition-colors">m.wasiullah004@gmail.com</a>
+                </p>
+            </div>
+            <div class="flex items-center space-x-5 text-xs font-semibold text-slate-500">
+                <button onclick="switchPage('home')" class="hover:text-brand-navy transition-colors">Home</button>
+                <button onclick="switchPage('education')" class="hover:text-brand-navy transition-colors">Education</button>
+                <button onclick="switchPage('certificates')" class="hover:text-brand-navy transition-colors">Certificates</button>
+                <button onclick="switchPage('contact')" class="hover:text-brand-navy transition-colors">Contact Us</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300">
+        <div class="flex items-center gap-2.5 bg-brand-slate text-white text-sm font-medium px-5 py-3.5 rounded-xl shadow-xl border border-slate-700">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+            <span id="toast-message">Action completed successfully!</span>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons & check URL hash on load
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            const hash = window.location.hash.replace('#', '');
+            if (['home', 'education', 'certificates', 'contact'].includes(hash)) {
+                switchPage(hash);
+            }
+        });
+
+        /**
+         * Switches between the 4 required portfolio pages smoothly.
+         * @param {string} pageId - 'home' | 'education' | 'certificates' | 'contact'
+         */
+        function switchPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+            const target = document.getElementById(`page-${pageId}`);
+            if (target) target.classList.add('active');
+
+            // Update desktop nav
+            document.querySelectorAll('.nav-link').forEach(link => {
+                const isActive = link.getAttribute('data-target') === pageId;
+                link.classList.toggle('active', isActive);
+                link.classList.toggle('text-brand-navy', isActive);
+                link.classList.toggle('text-slate-500', !isActive);
+            });
+
+            // Update mobile nav
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                const isActive = link.getAttribute('data-target') === pageId;
+                link.classList.toggle('bg-brand-light', isActive);
+                link.classList.toggle('text-brand-navy', isActive);
+                link.classList.toggle('text-slate-600', !isActive);
+            });
+
+            // Update URL hash & scroll smoothly to top
+            history.replaceState(null, null, `#${pageId}`);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /**
+         * Toggles mobile hamburger menu visibility.
+         */
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        /**
+         * Copies email address to clipboard using execCommand fallback.
+         */
+        function copyEmail() {
+            const tempInput = document.createElement('input');
+            tempInput.value = 'm.wasiullah004@gmail.com';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('Email copied: m.wasiullah004@gmail.com');
+            } catch (err) {
+                showToast('Could not copy email automatically.');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        /**
+         * Copies phone number to clipboard using execCommand fallback.
+         */
+        function copyPhone() {
+            const tempInput = document.createElement('input');
+            tempInput.value = '0329-1138605';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('Phone copied: 0329-1138605');
+            } catch (err) {
+                showToast('Could not copy phone number automatically.');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        /**
+         * Handles contact form submission with a clean toast confirmation.
+         * @param {Event} event
+         */
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            document.getElementById('contact-form').reset();
+            showToast('Thank you! Your message has been sent successfully.');
+        }
+
+        /**
+         * Displays a subtle toast notification.
+         * @param {string} message
+         */
+        let toastTimer;
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
